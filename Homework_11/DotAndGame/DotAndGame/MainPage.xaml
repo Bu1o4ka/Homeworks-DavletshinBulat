@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DotAndGame.MainPage"
+             Title="DotAndGame">
+    <Grid Padding="20">
+        <VerticalStackLayout x:Name="LoginLayout" Spacing="12"
+                             VerticalOptions="Center" MaximumWidthRequest="480">
+            <Label Text="DotAndGame" Style="{StaticResource Headline}" />
+            <Entry x:Name="UserNameEntry" Placeholder="Введите ваше имя"
+                   ReturnType="Go" Completed="ConnectButton_Clicked" />
+            <Button x:Name="ConnectButton" Text="Подключиться" Clicked="ConnectButton_Clicked" />
+            <Label x:Name="ConnectionStatusLabel" LineBreakMode="WordWrap" />
+        </VerticalStackLayout>
+
+        <Grid x:Name="ChatLayout" IsVisible="False" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label x:Name="UserNameLabel" VerticalOptions="Center" FontSize="20" />
+                <Button Grid.Column="1" Text="Отключиться" Clicked="DisconnectButton_Clicked" />
+            </Grid>
+
+            <CollectionView x:Name="MessagesCollectionView" Grid.Row="1">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding .}" Padding="8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry x:Name="MessageEntry" Placeholder="Введите сообщение"
+                       ReturnType="Send" Completed="SendButton_Clicked" />
+                <Button x:Name="SendButton" Grid.Column="1" Text="Отправить"
+                        Clicked="SendButton_Clicked" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
